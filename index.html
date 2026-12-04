@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/images/icons/icon-152x152.png" />
+    <!-- theme-color defines the top bar color-->
+    <meta name="theme-color" content="#575757" />
+    <meta
+      http-equiv="X-Content-Security-Policy"
+      content="default-src 'self'; script-src 'report-sample' 'self' https://app.posthog.com/static/array.js https://www.googletagmanager.com/gtag/js; style-src 'report-sample' 'self' https://fonts.googleapis.com; object-src 'none'; base-uri 'self'; connect-src 'self' https://app.posthog.com; font-src 'self'; frame-src 'self'; img-src 'self'; manifest-src 'self'; media-src 'self'; report-uri https://pauldambra.report-uri.com/r/d/csp/enforce; worker-src 'self';"
+    />
+    <!-- Add to home screen for Safari on iOS-->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MiRaNo" />
+    <link rel="apple-touch-icon" href="/images/icons/icon-152x152.png" />
+
+    <!-- Add to home screen for Windows-->
+    <meta
+      name="msapplication-TileImage"
+      content="/images/icons/icon-152x152.png"
+    />
+    <meta name="msapplication-TileColor" content="#575757" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Mindless Rambling Nonsense</title>
+    <link rel="canonical" href="https://pauldambra.dev/" />
+    <meta property="og:url" content="https://pauldambra.dev/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Mindless Rambling Nonsense" />
+    <meta
+      property="og:description"
+      content="a blog about software engineering"
+    />
+    <meta
+      property="og:image"
+      content="https://pauldambra.dev/images/cardboard.jpg"
+    />
+    <meta name="twitter:creator" content="@pauldambra" />
+    <meta property="fb:app_id" content="1029758320473951" />
+
+    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="description"
+      content="a blog about software engineering"
+    />
+    <meta property="fb:pages" content="1029758320473951" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Mindless Rambling Nonsense"
+      href="https://pauldambra.dev/feed.xml"
+    />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <link rel="prefetch" href="/images/cardboard.jpg" />
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/syntax.css">
+    <meta name="msvalidate.01" content="54691C3C7B863CEE60F0305D6EDFF7A8" />
+    <meta
+      name="google-site-verification"
+      content="hLKEdujpXNQ9PSZWEcQkwxCgL2z1tWxVedeaUmttH7c"
+    />
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_YwZdW7eDzRlzm3YiNvZpAR5oGhmc9nYeVwuUq5mef3b', {
+        api_host: 'https://ph.pauldambra.dev',
+        defaults: '2026-01-30'
+    })
+</script>
+
+  </head>
+  <body class="flex flex-col h-screen">
+    <header class="flex flex-col px-8 pt-4 text-white text-xl" role="banner">
+  <div class="flex flex-col sm:flex-row">
+    <div class="no-underline hover:underline">
+      <a href="/">Mindless Rambling Nonsense</a>
+    </div>
+    <div class="grow my-2 sm:m-0"></div>
+    <div class="flex justify-start items-end flex-col text-sm">
+      <div class="flex items-center">
+        <div class="mr-4">Paul D'Ambra</div>
+        <a href="https://github.com/pauldambra" rel="noopener">
+          <img
+            src="/images/GitHub-Mark-Light-32px.png"
+            alt="pauldambra on github"
+            width="32"
+            height="32"
+          />
+        </a>
+      </div>
+      <div class="flex items-center">
+        <div class="mr-4">Fangler</div>
+        <a href="https://bsky.app/profile/pauldambra.dev" rel="noopener">
+          <img
+            src="/images/bluesky-32.svg"
+            alt="pauldambra.dev on Bluesky"
+            width="32"
+            height="32"
+          />
+        </a>
+      </div>
+      <div class="flex items-center">
+        <div class="mr-4"></div>
+        <a rel="me" href="https://mastodon.me.uk/@pauldambra">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="grow"></div>
+  <div
+    class="flex align-middle items-start px-2 py-4 text-white space-x-4 text-lg"
+  >
+    <nav role="navigation">
+      <a class="underline" href="/">Blog Posts</a>
+      <a class="underline ml-5" href="/weeknotes.html">Week Notes</a>
+      <a class="underline ml-5" href="/kids-games.html">Kids games</a>
+      <a class="underline ml-5" href="/advent-of-yoko.html">Advent of Yoko</a>
+    </nav>
+  </div>
+</header>
+
+    <main role="main" class="bg-white p-4 w-11/12 m-auto flex-auto grow">
+      <script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Blog",
+    "keywords": "software engineering agile refactoring c# ruby javascript",
+    "url": "https://pauldambra.github.io",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://pauldambra.github.io"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Paul D'Ambra",
+      "sameAs": [
+        "https://twitter.com/pauldambra",
+        "https://github.com/pauldambra",
+        "https://plus.google.com/u/0/+PaulDAmbraPlus"
+      ]
+    }
+  }
+</script>
+
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id1"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/10/machinists-not-tailors.html">
+      <h1 class="overflow-hidden text-ellipsis">Machinists > Tailors</h1>
+    </a>
+    <p>Software engineers are turning into AI Engineers? No, we are turning into software machinists. Replacing handmade software with (increasingly) cheap, plentiful, machine-made software. Unlike tailors who handcraft each item, machinists build tooling and inspect samples and then produce in large numbers.</p>
+
+<p>Mid 2025 tab completion was a toy. I didn't really use it and was no slower than colleagues who did. <a href="https://pauldambra.dev/2026/02/deca-hundy.html">I shipped around 60 PRs a month in 2025</a> and barely used AI. Around September 2025 I confidently told a table of other engineers that there was no chance I would stop writing code. I simply loved it too much.</p>
+
+<p>Then Opus 4.5 happened and by chance I changed laptops. I realised at the end of January 2026 that I had not written a line of code by hand. I hadn't even installed an IDE on the machine I was using. I merged 62 PRs in the PostHog monorepo in Jan 2026, roughly the same as any month in 2025, but all without typing a single line. And I loved it. It made me wonder if I was that wrong in September, then how wrong was I now?</p>
+
+<p>Observing the changes in how I work, and how my colleagues work, I see a number of common changes:</p>
+
+<ul>
+  <li>we are tech leads for a team of junior engineers now</li>
+  <li>the code is not for us</li>
+  <li>paying attention to context (pun intended) is even more important</li>
+</ul>
+
+<p>And have some predictions:</p>
+
+<ul>
+  <li>continuous integration and review will change next</li>
+  <li>we make tools for our workshop</li>
+</ul>
+
+<p>Ok, some folks are still working on systems with critical safety requirements or high performance systems where it is easier to cause an incident and things have changed less for them. But the majority of us now have a different job. It is no longer sufficient to pore over every line of code, following the practices of bespoke tailored software engineers. Now we are software machinists.</p>
+
+<h1 id="observations">Observations</h1>
+
+<h2 id="we-are-all-tech-leads-now-leads-of-a-team-of-robo-juniors">We are all tech leads now. Leads of a team of robo-juniors</h2>
+
+<p>Tech leads set direction and curate team habits so that the group becomes more effective over time. Our robo-engineers are not curious, so with a robo-team it is up to us to set direction. In the past this was necessary because it helps us do better work. Now it is necessary because the robots won't do it. It's one part where the human is value-add. To quote Kent Beck after he first tried using ChatGPT: "The value of 90% of my skills just dropped to $0. The leverage for the remaining 10% went up 1000x. I need to recalibrate".</p>
+
+<p>The tech lead was always responsible, not for reading and reviewing all the code, but for setting direction. For being the casting vote when there is disagreement. They follow the work of each team member in enough detail that they can share context without getting into the weeds of each piece of work.</p>
+
+<p>Now we do that for our robots. At first it was by choosing when to hit tab, then the prompt, the context, the harness… increasingly at PostHog I see even that work delegated. Several people will ask our <a href="https://posthog.com/docs/libraries/slack">Slack agent</a> to create github issues when they see a thread they want to act on. Those issues are picked up by our self-driving tooling and they will be tagged on the pull request when it is generated.</p>
+
+<p>A lead is responsible for paying attention to overall quality of the systems they own. Importantly, that's not quality per PR. Your team should be able to review each other's PRs without you. Your responsibility is the quality over time. Unintended consequences accrue over time as well-intentioned decisions in each change combine in a way you didn't expect and wouldn't have chosen.</p>
+
+<p>To cover this I have been using <a href="https://posthog.com/docs/self-driving/scouts">Scouts</a> (agents that run on a timer). I have a suite of "complexity hunters". They check for cyclomatic complexity because even with agent-written code, we see exceptions cluster in complex code. And then they open PRs to split this up. Using skills to guide how we like to see code split, not just chasing a complexity score.</p>
+
+<p>The hunters check for share of comments in a diff, we've seen that grow from 2% to over 9% before getting things back under control. And they check for known shapes of bugs we've seen more than once. Like forgetting to use a different serialiser in an API for listing things, or using a Django TestCase that sets up the database only to run tests that don't make any queries.</p>
+
+<p>The complexity hunters have merged 47 PRs in the last 30 days. These PRs are mostly reviewed by other agents. The job of the software machinist is to make it safe not to review the PRs. This one set of scouts are shipping almost as many PRs in a month as I was each month through 2025.</p>
+
+<p>Leading from a place of trust means coming to understand what different models are capable of. To delegate to my robo-team members appropriately. Giving them the right instructions and guard rails so that they can do good work. It means not always reading every line of code because we trust the system built around the work of the robots. Knowing when a task needs closer attention and when it needs none at all. Setting up the practices that team members can follow so that lessons learned are baked into our habits.</p>
+
+<p>I have a review skill that is "trained" on the history of my PR reviews at PostHog over the three years before AI really took off. Another that is trained on the wisdom of the conversations on c2wiki.com. Where the folks that went on to write the agile manifesto and in other ways shape modern software engineering would discuss how they thought about engineering. These and other skills run on a variety of models and their reviews automatically become prompts that ship fixes to my PRs. I only get involved when that all has settled.</p>
+
+<p>In the same way that I don't check the work of prettier when it reorganises my files. I don't check the individual steps of the work of these reviewers. I only look at their final output. The job has always been about delivering the most value for the least effort. How I express that is different now. I can fight it or I can shut up and ship some value. 2025 Paul would never have handed over review to automation. 2026 Paul can't afford not to.</p>
+
+<h2 id="the-code-is-not-for-us">The code is not for us</h2>
+
+<p>The better the robots become, the less that the code is for the humans.</p>
+
+<p>To quote my colleague, Tue Haulund:</p>
+
+<blockquote>
+  <p>I'm sure when the first FORTRAN compiler was released, for a time, engineers still read the machine code output that it produced to make sure it was up to scratch. Who does that still? Compiler developers and nobody else. It will be like that for generative LLMs producing code also. Imagine someone making the argument that if you don't read, understand and verify all the assembly that GCC outputs then they're not a real engineer or they're somehow not doing their job.</p>
+</blockquote>
+
+<p>Sure, compilers are deterministic, so this doesn't map one-to-one onto agent driven work. But it shows that as technology changes our behaviours around it will need to change.</p>
+
+<p>This can be seen not just at the technology level. As soon as a company is large enough you don't read all the code. Another team ships an API. You may write some integration tests but you use the API without reading its code. You install a dependency and you don't read the code, you write some tests to verify it works and you move on.</p>
+
+<p>Now that it is cheaper to generate code I have to treat the work of the agents in the same way. I don't read it. I verify it works. We take the behaviours that protect us and double down. Having strong habits and automation around validation has always been a multiplier for how fast you can safely mutate your system. As we speed up the ability to create and change our software this becomes more important. Reading the code was only ever a part of that validation so that the human could understand the interaction between the desired impact and what needed to be validated.</p>
+
+<h2 id="paying-attention-to-context-pun-intended-is-even-more-important">Paying attention to context (pun intended) is even more important</h2>
+
+<p>An old colleague, Andy Longshaw, used to say "A problem has a solution in a context". Even within one organisation there is more than one context for the work of doing engineering. In test driven development people talk about "driving in gears". The idea that just like you have to drive in the right gear for the terrain and conditions the way you write code and tests changes as the context of the code changes.</p>
+
+<p>Folks who are working on high performance or critical systems will be less likely to allow robots to self-drive their systems with minimal human interaction. I made a mistake once in a change to PostHog's ingestion pipeline that increased CPU usage. The runaway impact led to an hours-long incident call as we fought to stabilise the pipeline enough to recover from the backlog that was caused.</p>
+
+<p>In that type of system accepting a change is more complicated. Deployments are split into stages and the new code taking effect is separated from the deployment of the code so that it can be safely rolled out. Robo-juniors still need much more shepherding to achieve this kind of work.</p>
+
+<p>Even here they can help. For example, in our JS SDK repo we have a list of code areas that were involved in significant bugs. We automatically flag when a change touches one of those areas and have a skill that teaches an agent how to go deeper in a follow-up if the validation flags a change. Encoding organisational knowledge in an active way to help improve safety.</p>
+
+<p>Or we surface checks from CI back to the agent. When a PR might change an API and the desktop app at the same time, we warn the agent that it needs to deploy the work to change the API first or make the change backwards compatible. And that problem doesn't need to bubble out to humans unless the solution isn't clear.</p>
+
+<h1 id="predictions">Predictions</h1>
+
+<h2 id="continuous-integration-and-review-will-change-next">Continuous integration and review will change next</h2>
+
+<p>Theory of constraints suggests that continuous integration and review will change next. This theory tells us that every system has one step that is slower than all the other steps. That slow step sets the speed of the whole system. We call it the constraint (or the "bottleneck"). You can learn more in The Goal from Dr. Eliyahu Goldratt. I’m lazy, so I recommend the graphic novel of the book.</p>
+
+<p>Now that robots can speed up PR creation, PostHog has seen around a 5x increase in PRs against a 1.5x increase in headcount, that creation is likely no longer your system's slowest step. The next steps in the chain are to review, build, test, and then deploy your system. One of those becomes the new bottleneck in your delivery.</p>
+
+<p>We are forced to focus even more on "the work not done". For example to reduce unnecessary CI steps. PostHog ran 46 years of CI time in August 2026 (kudos to depot.dev for absorbing the growth). Allowing this to grow unbounded is unsustainable even just economically. In September we had this down to 36 years of CI time. There’s the value of the work not done, we merged 26% more PRs but CI time fell 22%.</p>
+
+<p>We expect to see software services and tooling flourish here. This new bottleneck will need new solutions to help us deal with this growth in code creation. I’m thinking about how we present changes so that we can care about each agent-driven PR roughly as much as we used to care about each commit in the PRs.</p>
+
+<p>The next discovery for us is what tooling and behaviour has to change to make this safe. Of course, it is possible that it cannot be made safe. And then we also need to recognise that and put back pressure in place to avoid overwhelming the system with fresh PRs when there is already too much work in progress. One consequence of the theory of constraints in a production line is to teach us to control work entering the system, as well as to increase it at the slowest point.</p>
+
+<p>I have never recommended that people try to read every PR. Instead we set up the guard rails that help the members of the team make decisions and then step back and let them work. We have an agent called StampHog that has a set of rules of how to decide if a PR is safe to approve without needing further review. It can approve a PR without other human interaction. About 30% of our PRs are approved by StampHog. For around $910 a month in token costs. Fantastic value for money to speed up other work.</p>
+
+<p>StampHog is open source so you can see how it works. But how can I be sure it’s not a slop cannon? At PostHog we are quick to revert a PR if there is even a hint of a problem. In January 2026 1.5% of our PRs were reverts, in August 2026 just 0.25% of PRs were reverts. I’m confident from how we measure the system and from user feedback that we’re not shipping fast just for the sake of it.</p>
+
+<p>And for the PRs that aren't an easy stamp, we have ReviewHog. This goes deep on reviews and you can apply your own skills to extend the reviews on your PRs. Humans at PostHog tend to take half a day to get around to reviewing a PR. It takes ReviewHog 30 minutes to do a deep and thorough review.</p>
+
+<p>We run evaluations against our AGENTS.md making a change with and without it present to check that it is actually guiding our agents and scoring various models to keep track of how they behave. And have various models recreate human-only pull requests from the before times to score how well they mimic accepted changes from the past.</p>
+
+<h2 id="we-make-tools-for-our-workshop">We make tools for our workshop</h2>
+
+<p>Machinists, of course, do one-off work to make tools for the workshop. They make them cheaply and often throw them away, because they’re just as cheap to make again. And so we should expect to see some systems be completely ephemeral, while others will be critical. When the cost of making code is low, people will make very quick apps to solve their problems. The opportunity for organisations to identify when something is useful and to promote it from “ephemeral” to “critical” will be powerful.</p>
+
+<p>We are already seeing this at PostHog as people generate new apps to manage PR reviews, present diffs in new ways, manage CI and review shepherding across tens of PRs at a time, and even ship wasm to the browser so they can embed doom in our main product. And they are doing this alongside their primary work not instead of it.</p>
+
+<p>My colleague Tom Owers has made <a href="https://www.talyn.dev/">Talyn</a>. He uses it to manage the hundreds of PRs he generates expanding the range of sources our context warehouse can handle. Talyn started as one person’s vibe-coded app and now multiple people are using it and contributing to it. Alongside it, he made totally custom software to manage tracking requested sources and replying to people automatically when they’re shipped. Several others have made applications to visualise and review changes through multiple lenses. Our devex team has made an application to group and prioritise github notifications so you can focus your attention when unblocking others.</p>
+
+<p>Here is a real impact of the switch to machine-made systems over bespoke systems. The ability to very quickly retool and deliver products is enhanced. This is a new expression of agility and craft. Something that wasn't available to as many organisations as before. These applications might continue to be worked on, they might be thrown away and serve as inspiration to the replacement. When the cost of making is low, the cost of discovery is lowered.</p>
+
+<p>Generating SQL queries and UI over your data is available to more people on a timescale that wasn't available before. When I worked at Co-op Digital we had a large team that spent many months making a repeatable web platform on top of a design system in order to industrialise the production of content driven websites. I would expect that to be days or weeks not weeks or months now.</p>
+
+<p>But I would also expect the bottleneck there to still be the design system. At co-op one problem was that with so many teams and departments systems that were built looked, behaved, and felt different. And so <a href="https://www.coop.co.uk/experience-library/">their design system</a> was critical. That work is still hard and still essential.</p>
+
+<p>Since the barrier to entry for SQL queries has fallen, the barrier to generating a bad query or analysis has fallen too. At PostHog we've had to build a "semantic layer" so that we can have one place where the robots can look-up meaning to guide their decisions. Otherwise nuanced questions like "What is the revenue of product X" can have varying answers. We don't want to restrict who can ask which question, we just want tooling that enables good answers.</p>
+
+<p>So, some of the systems we use now will be almost entirely ephemeral. Entirely validated by their behaviour, generated on-demand, cheap to create, and so cheap to throw away. Others will be all the more critical. Being built and validated more carefully under the increased rate of change. As the cost of creating these things falls. The shared layer, things like your design system or security controls, becomes even more important, contributing to your ability to maintain a high pace safely.</p>
+
+<h1 id="the-conclusion">The conclusion</h1>
+
+<p>There isn't one kind of engineering job. This is true at PostHog where we have teams that cover a range of responsibilities: growth, products, ingestion, ClickHouse, billing, and more. And so it is easy to make statements that will work for one group and not at all for others. But that won’t stop me. Most engineers need to stop trying to read the code and start trying to make it safe not to read the code. Even if agents don't improve their capabilities from now, the job of a software engineer has changed. If they keep improving it will be fully transformed.</p>
+
+<p>This might feel uncomfortable but we mustn't complain about "slop" any more than a sailor should complain about the weather. Instead we must act to make our systems better. Taking advantage of the tools available to us. Like a machinist we build tools to do the work and the checks that test it.</p>
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 21 Oct 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#ai"
+        >in: AI</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#ai">
+    AI
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#words">
+    words
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id2"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/09/i-will-happilly-slop.html">
+      <h1 class="overflow-hidden text-ellipsis">Don't stop the slop</h1>
+    </a>
+    <p>I've long avoiding saying "legacy". I think it's lazy to use it. It's always seemed to be a term to group together "a bunch of stuff i don't like".</p>
+
+<p>Same with technical debt. Which <a href="https://pauldambra.dev/2021/07/tech-debts.html">I wrote about at length</a> a few years ago.</p>
+
+<p>They're words that mean "i don't like that" or "i wouldn't do that"</p>
+
+<p>Worse. If you say them to ten people at least eleven different definitions were heard. It's just not good communication.</p>
+
+<h2 id="and-now-everyone-says-slop">And now everyone says "slop"</h2>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 22 Sep 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#ai"
+        >in: AI</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#self-reflection">
+    self-reflection
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#ai">
+    AI
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#words">
+    words
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id3"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/07/how-i-use-llms-6.html">
+      <h1 class="overflow-hidden text-ellipsis">How I use LLMs? - six</h1>
+    </a>
+    <p>Let's <del>growth hack blog visitor numbers</del> and keep on recording how I use agents/LLMs today as a little reflection on where I think they work and where they don't. Something I can revisit as the tech (and my skill with it) improves</p>
+
+<p>This is update number five, or entry number six, depending on how you want to count it.</p>
+
+<ul>
+  <li><a href="/2025/07/how-i-use-llms.html">part 1 - structured tone of fascination + scepticism</a></li>
+  <li><a href="/2025/10/how-i-use-llms-2.html">part 2 - learning how to manage and control them</a></li>
+  <li><a href="/2026/01/how-i-use-llms-3.html">part 3 - reluctant acceptance but also thankfulness (?) of what they do for you when you let go of control</a></li>
+  <li><a href="/2026/03/how-i-use-llms-4.html">part 4 - realising even though it's no longer "braincode" + no longer for humans, it still comes from human brains</a></li>
+  <li><a href="/2026/06/how-i-use-llms-5.html">part 5 - oh no, am i AI pilled</a></li>
+</ul>
+
+<p>someone at work named the episodes for me, i love it</p>
+
+<p>so now… part 6 - i think maybe everything changed</p>
+
+<h2 id="in-todays-edition-of-ai-hot-takes">in today's edition of AI hot takes</h2>
+
+<ul>
+  <li>saying "slop" considered harmful</li>
+  <li>ship value, not craft</li>
+  <li>don't read code</li>
+  <li>manage loops and context - fuck prompts</li>
+  <li>if you make me copy &amp; paste a prompt you've lost me</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 25 Jul 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#self-reflection"
+        >in: self-reflection</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#self-reflection">
+    self-reflection
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id4"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/06/how-i-use-llms-5.html">
+      <h1 class="overflow-hidden text-ellipsis">How I use LLMs? - five</h1>
+    </a>
+    <p>I have lost roughly 60% of my cynicism about the current high-water mark for LLMs and augmented coding… I am certain this last 9 months has been a significant generational change in how we can approach work.</p>
+
+<p>Oh no, I'm AI pilled</p>
+
+<p>Let's <del>growth hack blog visitor numbers</del> record how I use them today as a little reflection on where I think they work and where they don't. Something I can revisit as the tech (and my skill with it) improves</p>
+
+<p>This is update number four, or entry number five, depending on how you want to count it.</p>
+
+<ul>
+  <li><a href="/2025/07/how-i-use-llms.html">part 1 - structured tone of fascination + scepticism</a></li>
+  <li><a href="/2025/10/how-i-use-llms-2.html">part 2 - learning how to manage and control them</a></li>
+  <li><a href="/2026/01/how-i-use-llms-3.html">part 3 - reluctant acceptance but also thankfulness (?) of what they do for you when you let go of control</a></li>
+  <li><a href="/2026/03/how-i-use-llms-4.html">part 4 - realising even though it's no longer "braincode" + no longer for humans, it still comes from human brains</a></li>
+</ul>
+
+<p>someone at work named the episodes for me, i love it</p>
+
+<p>so now… part 5 - yee haw, paul is AI pilled</p>
+
+<h2 id="in-todays-edition-of-ai-hot-takes">in today's edition of AI hot takes</h2>
+
+<ul>
+  <li>the agent is my to-do list</li>
+  <li>no longer focused on the code, 5% focus down from 95%</li>
+  <li>i don't use these tools, i hire them into my team</li>
+  <li>genuine frustration when they lack autonomy</li>
+  <li>stop making me tell you when to run</li>
+  <li>skills skills skill skills</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 04 Jun 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#self-reflection"
+        >in: self-reflection</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#self-reflection">
+    self-reflection
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id5"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/05/22/where-have-i-been.html">
+      <h1 class="overflow-hidden text-ellipsis">Where have I been?</h1>
+    </a>
+    <p>At a recent company offsite a bunch of people asked me how many of the off-sites I'd been on. I didn't remember so I made this list since if I don't remember now I have no chance of remembering in 5 or 10 years.</p>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 22 May 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#life"
+        >in: life</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#life">
+    life
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#diary">
+    diary
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id6"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/03/13/why-plan.html">
+      <h1 class="overflow-hidden text-ellipsis">Let's plan that</h1>
+    </a>
+    <p>My favourite quote is "The plans are useless, the planning is essential"</p>
+
+<p>Since the plans are useless, why do we run planning sessions at all?</p>
+
+<p>It's planning season at work. We are high trust, high agency, and minimise collaboration. It is pretty common for folk to change their plans and they do so without needing to seek approval.</p>
+
+<p>Without shared context and an understanding of the broader picture, people would change plans but be pulling in different directions. Having the big picture means you can rely more on instinct and curiosity rather than rigid plans.</p>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 13 Mar 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#agile"
+        >in: agile</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#planning">
+    planning
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id7"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/03/how-i-use-llms-4.html">
+      <h1 class="overflow-hidden text-ellipsis">How I use LLMs? - four</h1>
+    </a>
+    <p>I remain very cynical about the current high-water mark for LLMs and augmented coding… but at the same time I use them every day and I don't think they're finished improving.</p>
+
+<p>Let's <del>growth hack blog visitor numbers</del> record how I use them today as a little reflection on where I think they work and where they don't. Something I can revisit as the tech (and my skill with it) improves</p>
+
+<p>This is update number three, or entry number four, depending on how you want to count it.</p>
+
+<ul>
+  <li><a href="/2025/07/how-i-use-llms.html">the first entry is here</a></li>
+  <li><a href="/2025/10/how-i-use-llms-2.html">the second entry is here</a></li>
+  <li><a href="/2026/01/how-i-use-llms-3.html">the third entry is here</a></li>
+</ul>
+
+<h2 id="in-todays-edition-of-ai-hot-takes">in today's edition of AI hot takes</h2>
+
+<ul>
+  <li>basically never braincode</li>
+  <li>it's still about your brain</li>
+  <li>hot take</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 10 Mar 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#self-reflection"
+        >in: self-reflection</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#self-reflection">
+    self-reflection
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id8"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/02/deca-hundy.html">
+      <h1 class="overflow-hidden text-ellipsis">I shipped 1000 PRs in a year, AMA</h1>
+    </a>
+    <p>I shipped 1000 PRs in the last 12 months at <a href="https://posthog.com">PostHog</a>. And someone asked me how I do it… let's see if i know.</p>
+
+<h3 id="preamble">preamble</h3>
+
+<ul>
+  <li>yes, yes, I know you don't think I should count PRs</li>
+  <li>when a measure becomes a target it stops being a useful measure</li>
+  <li>embrace yourself</li>
+</ul>
+
+<h3 id="advice">advice</h3>
+
+<ul>
+  <li>it is running not cycling</li>
+  <li>small steps ftw</li>
+  <li>practice like a jazz musician</li>
+  <li>love making things</li>
+  <li>one more iteration</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 11 Feb 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#how-do-i"
+        >in: how-do-i</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#how-doi">
+    how-doi
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id9"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/02/how-i-do-user-interviews.html">
+      <h1 class="overflow-hidden text-ellipsis">How I do user interviews</h1>
+    </a>
+    <p>I've been lucky to watch some excellent engineers, product managers, and user researchers carry out user interviews.</p>
+
+<p>And had the opportunity at PostHog to practice that skill. I've explained all this a couple of times to different people, so thought I'd write it down.</p>
+
+<ul>
+  <li>set expectations</li>
+  <li>write down quotes</li>
+  <li>show &gt; tell</li>
+  <li>compound interest</li>
+  <li>sometimes stop</li>
+  <li>be a Labrador</li>
+  <li>this is the redesign that will kill the the Facebook</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 11 Feb 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#how-do-i"
+        >in: how-do-i</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#how-doi">
+    how-doi
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="post-item mb-5 flex flex-col p-2 hover:bg-slate-300/75 transition-colors"
+  id="id10"
+>
+  <div class="mb-2 max-h-96 overflow-hidden">
+    <a href="/2026/01/how-i-use-llms-3.html">
+      <h1 class="overflow-hidden text-ellipsis">How I use LLMs? - three</h1>
+    </a>
+    <p>I remain very cynical about the current high-water mark for LLMs and augmented coding… but at the same time I use them every day and I don't think they're finished improving.</p>
+
+<p>Let's <del>growth hack blog visitor numbers</del> record how I use them today as a little reflection on where I think they work and where they don't. Something I can revisit as the tech (and my skill with it) improves</p>
+
+<p>This is update number two, or entry number three, depending on how you want to count it.</p>
+
+<p><a href="/2025/07/how-i-use-llms.html">the first entry is here</a>
+<a href="/2025/10/how-i-use-llms-2.html">the second entry is here</a></p>
+
+<ul>
+  <li>XP pedant agent</li>
+  <li>primarily using LLMs</li>
+  <li>throw away way more work</li>
+  <li>be very strict with what i <em>do</em> type</li>
+  <li>i approach understanding code differently</li>
+</ul>
+
+
+  </div>
+  <div class="flex flex-row mt-2 border-t-2 border-t-slate-400">
+    <div>posted on: 30 Jan 2026</div>
+    <div class="grow flex flex-col items-end">
+      <a href="/categories.html#self-reflection"
+        >in: self-reflection</a
+      >
+      <div class="tags">
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#self-reflection">
+    self-reflection
+  </a>
+</span>
+
+<span class="text-slate-500">
+  <img class="w-6 h-6 inline-block" src="/images/tag.svg" alt="tag-icon" />
+  <a class="no-underline hover:underline" href="/tags.html#working-out-loud">
+    working-out-loud
+  </a>
+</span>
+
+</div>
+    </div>
+  </div>
+</div>
+ 
+<div class="flex justify-center gap-x-2">
+  <span>
+     &laquo; Prev 
+  </span>
+
+  
+  <span>
+    
+    <strong>1</strong>
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page2"
+      >2</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page3"
+      >3</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page4"
+      >4</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page5"
+      >5</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page6"
+      >6</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page7"
+      >7</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page8"
+      >8</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page9"
+      >9</a
+    >
+    
+  </span>
+  
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page10"
+      >10</a
+    >
+    
+  </span>
+  
+
+  <span>
+    
+    <a
+      class="no-underline hover:underline"
+      href="/page2/"
+      >Next &raquo;</a
+    >
+    
+  </span>
+</div>
+
+
+    </main>
+    <footer class="w-full h-4 bg-black text-white py-8 px-4">
+  <a class="no-underline text-white" href="https://pauldambra.dev/feed.xml">
+    <img class="inline w-6 h-6" src="/images/rss.svg" alt="the rss feed" />
+    <span>Subscribe to RSS feed</span>
+  </a>
+</footer>
+ 
+
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Khula&display=swap"
+      rel="stylesheet"
+    />
+  </body>
+</html>

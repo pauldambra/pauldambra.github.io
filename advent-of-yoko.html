@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent of Yoko</title>
+  <meta name="description" content="a dog advent calendar starring Yoko">
+  <link rel="canonical" href="https://pauldambra.dev/advent-of-yoko.html">
+  <meta property="og:url" content="https://pauldambra.dev/advent-of-yoko.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Advent of Yoko">
+  <meta property="og:description" content="a dog advent calendar starring Yoko">
+  <meta property="og:image" content="https://pauldambra.dev/images/advent-of-yoko-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/icons/icon-152x152.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet">
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_YwZdW7eDzRlzm3YiNvZpAR5oGhmc9nYeVwuUq5mef3b', {
+        api_host: 'https://ph.pauldambra.dev',
+        defaults: '2026-01-30'
+    })
+</script>
+
+  <style>
+    :root {
+      --ink: #4a3b35;
+      --snow: #f5f2ec;
+      --pine: #4f8a6b;
+      --pine-dark: #3f7259;
+      --berry: #d65a52;
+      --gold: #e4b54f;
+      --frost: #a9cfdc;
+      --cream: #fdf6e8;
+      --rose: #eba3a3;
+      --bark: #8a6248;
+      --size: min(12.5vw, 78px);
+      --gap: min(2vw, 12px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Chewy', 'Comic Sans MS', cursive;
+      color: var(--ink);
+      background-color: var(--snow);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%236d93a6' fill-opacity='0.12' transform='rotate(-20 30 30)'%3E%3Cellipse cx='30' cy='38' rx='11' ry='9'/%3E%3Ccircle cx='17' cy='24' r='5'/%3E%3Ccircle cx='26' cy='17' r='5'/%3E%3Ccircle cx='36' cy='17' r='5'/%3E%3Ccircle cx='44' cy='25' r='5'/%3E%3C/g%3E%3Cg fill='%236d93a6' fill-opacity='0.12' transform='rotate(25 90 90)'%3E%3Cellipse cx='90' cy='98' rx='11' ry='9'/%3E%3Ccircle cx='77' cy='84' r='5'/%3E%3Ccircle cx='86' cy='77' r='5'/%3E%3Ccircle cx='96' cy='77' r='5'/%3E%3Ccircle cx='104' cy='85' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    h1 {
+      margin: 0;
+      padding: 1.5rem 1rem 0;
+      text-align: center;
+      font-weight: normal;
+      font-size: clamp(2.4rem, 9vw, 4.8rem);
+      line-height: 1;
+      color: var(--berry);
+      text-shadow: 0 3px 0 rgba(74, 59, 53, 0.18);
+    }
+
+    h1 span { display: inline-block; }
+    h1 .word { white-space: nowrap; }
+    h1 .word span:nth-child(odd) { transform: rotate(-6deg) translateY(4px); }
+    h1 .word span:nth-child(3n) { transform: rotate(7deg) translateY(-3px); }
+    h1 .yoko { color: var(--pine); }
+
+    .sign {
+      display: none;
+      width: max-content;
+      margin: 0.8rem auto 0;
+      padding: 0.3rem 1rem;
+      font-size: 1.4rem;
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 999px;
+      transform: rotate(-3deg);
+    }
+    .sleeping .sign { display: block; }
+
+    .tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 1.5rem auto 3rem;
+    }
+
+    .branches {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--gap);
+      padding-bottom: calc(var(--gap) * 2);
+    }
+    .branches::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: calc(var(--size) * 0.9);
+      bottom: 0;
+      left: calc(var(--size) * -0.5);
+      right: calc(var(--size) * -0.5);
+      background: linear-gradient(var(--pine), var(--pine-dark));
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .row {
+      display: flex;
+      gap: var(--gap);
+    }
+
+    .trunk {
+      width: calc(var(--size) * 0.7);
+      height: calc(var(--size) * 0.45);
+      background: var(--bark);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .presents { margin-top: calc(var(--size) * -0.15); align-items: flex-end; }
+
+    .door {
+      --colour: var(--berry);
+      --number: var(--cream);
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+      perspective: 600px;
+      border: 0;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .door.c1 { --colour: var(--gold); --number: var(--ink); }
+    .door.c2 { --colour: var(--frost); --number: var(--ink); }
+    .door.c3 { --colour: var(--cream); --number: var(--berry); }
+    .door.c4 { --colour: var(--rose); --number: var(--ink); }
+
+    .inside, .flap {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .inside { background: var(--cream); box-shadow: inset 0 0 0 2px rgba(74, 59, 53, 0.15); }
+    .paw { width: 45%; fill: var(--bark); opacity: 0.4; }
+    .inside img { width: 100%; height: 100%; object-fit: cover; }
+
+    .flap {
+      font-size: calc(var(--size) * 0.42);
+      color: var(--number);
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 35%), var(--colour);
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.1), 0 3px 6px rgba(40, 60, 45, 0.25);
+      transform-origin: left center;
+      transition: transform 0.7s cubic-bezier(.5,1.6,.4,1);
+      backface-visibility: hidden;
+    }
+
+    .bauble::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 22%;
+      height: 8px;
+      transform: translateX(-50%);
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .door.star { --size-star: calc(var(--size) * 1.5); width: var(--size-star); height: var(--size-star); }
+    .star .inside, .star .flap {
+      border-radius: 0;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .star .flap { --colour: var(--gold); --number: var(--ink); font-size: calc(var(--size) * 0.45); padding-top: 12%; transform-origin: center; }
+    .door.star.open .flap { transform: scale(0) rotate(200deg); }
+
+    .present { width: calc(var(--size) * 1.2); height: calc(var(--size) * 1.05); }
+    .present:nth-child(2) { height: calc(var(--size) * 1.3); }
+    .present .inside, .present .flap { border-radius: 6px; }
+    .present .flap {
+      background:
+        linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%),
+        linear-gradient(transparent 43%, var(--gold) 43% 57%, transparent 57%),
+        var(--colour);
+    }
+    .present.c1 .flap { --colour: var(--pine); --number: var(--cream); }
+
+    .door.open .flap { transform: rotateY(-108deg); }
+    .door:not(.open):hover .flap { transform: rotateY(-16deg); }
+    .door.star:not(.open):hover .flap { transform: rotate(12deg); }
+
+    .door.nope { animation: nope 0.4s; }
+    @keyframes nope {
+      20% { transform: rotate(-12deg); }
+      40% { transform: rotate(10deg); }
+      60% { transform: rotate(-6deg); }
+      80% { transform: rotate(3deg); }
+    }
+
+    .grr {
+      position: absolute;
+      top: -1.5rem;
+      left: 50%;
+      z-index: 2;
+      padding: 0 0.5rem;
+      font-size: 1.2rem;
+      background: var(--cream);
+      border: 2px solid var(--berry);
+      border-radius: 999px;
+      pointer-events: none;
+      animation: grr 0.9s forwards;
+    }
+    @keyframes grr {
+      from { transform: translate(-50%, 10px) scale(0.4); opacity: 1; }
+      30% { transform: translate(-50%, 0) scale(1.1); }
+      to { transform: translate(-50%, -14px) scale(1); opacity: 0; }
+    }
+
+    .zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(40, 52, 45, 0.85);
+      cursor: zoom-out;
+    }
+    .zoom[hidden] { display: none; }
+    .zoom img {
+      max-width: 100%;
+      max-height: 90vh;
+      border: 6px solid var(--cream);
+      border-radius: 10px;
+      transform: rotate(-2deg);
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    <span class="word"><span>A</span><span>d</span><span>v</span><span>e</span><span>n</span><span>t</span></span>
+    <span class="word"><span>o</span><span>f</span></span>
+    <span class="word yoko"><span>Y</span><span>o</span><span>k</span><span>o</span></span>
+  </h1>
+  <p class="sign">zzz... wake me in December</p>
+
+  <main class="tree">
+    <div class="branches"></div>
+    <div class="trunk"></div>
+    <div class="row presents"></div>
+  </main>
+
+  <div class="zoom" hidden></div>
+
+  <script>
+    const pictures = {"1": "/images/advent-of-yoko/01-running-in.jpg","2": "/images/advent-of-yoko/02-sleepy-face.jpg","3": "/images/advent-of-yoko/03-chin-scratches.jpg","4": "/images/advent-of-yoko/04-sea-chase.jpg","5": "/images/advent-of-yoko/05-toy-on-sofa.jpg","6": "/images/advent-of-yoko/06-woodland-path.jpg","7": "/images/advent-of-yoko/07-curled-up-nap.jpg","8": "/images/advent-of-yoko/08-bandana-grin.jpg","9": "/images/advent-of-yoko/09-beach-smile.jpg","10": "/images/advent-of-yoko/10-bath-time.jpg","11": "/images/advent-of-yoko/11-window-watch.jpg","12": "/images/advent-of-yoko/12-mud-monster.jpg","13": "/images/advent-of-yoko/13-rolling.jpg","14": "/images/advent-of-yoko/14-garden-chair.jpg","15": "/images/advent-of-yoko/15-puppy-car-nap.jpg","16": "/images/advent-of-yoko/16-tennis-ball-hoard.jpg","17": "/images/advent-of-yoko/17-lake-paddle.jpg","18": "/images/advent-of-yoko/18-blanket-eyes.jpg","19": "/images/advent-of-yoko/19-knife.jpg","20": "/images/advent-of-yoko/20-hilltop.jpg","21": "/images/advent-of-yoko/21-lawn-and-bowl.jpg","22": "/images/advent-of-yoko/22-snowy-sheep.jpg","23": "/images/advent-of-yoko/23-christmas-tree.jpg","24": "/images/advent-of-yoko/24-puppy-snow.jpg",};
+
+    const pawPrint = '<svg class="paw" viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="40" rx="12" ry="10"/><circle cx="15" cy="24" r="6"/><circle cx="25" cy="15" r="6"/><circle cx="36" cy="15" r="6"/><circle cx="45" cy="24" r="6"/></svg>';
+
+    const branchRows = [
+      [24],
+      [7, 19],
+      [2, 12, 15],
+      [4, 21, 9, 1],
+      [17, 11, 6, 23, 14],
+      [3, 20, 10, 16, 5, 22],
+    ];
+    const presentDays = [8, 13, 18];
+
+    const dateParam = new URLSearchParams(location.search).get('date');
+    const today = dateParam ? new Date(dateParam) : new Date();
+    const isDecember = today.getMonth() === 11;
+    const openedKey = `advent-of-yoko-${today.getFullYear()}`;
+    const opened = new Set(JSON.parse(localStorage.getItem(openedKey) || '[]'));
+
+    const canOpen = (day) => isDecember && day <= today.getDate();
+
+    if (!isDecember) document.body.classList.add('sleeping');
+
+    const zoom = document.querySelector('.zoom');
+    let colourIndex = 0;
+
+    function makeDoor(day, shape) {
+      const door = document.createElement('button');
+      door.className = `door ${shape} c${colourIndex++ % 5}`;
+      door.setAttribute('aria-label', `day ${day}`);
+      const picture = pictures[day];
+      door.innerHTML = `
+        <div class="inside">${picture ? `<img src="${picture}" alt="Yoko, day ${day}" loading="lazy">` : pawPrint}</div>
+        <div class="flap">${day}</div>`;
+
+      if (opened.has(day) && canOpen(day)) door.classList.add('open');
+
+      door.addEventListener('click', () => {
+        if (!canOpen(day)) {
+          growl(door);
+        } else if (!door.classList.contains('open')) {
+          door.classList.add('open');
+          opened.add(day);
+          localStorage.setItem(openedKey, JSON.stringify([...opened]));
+        } else if (picture) {
+          zoom.innerHTML = `<img src="${picture}" alt="Yoko, day ${day}">`;
+          zoom.hidden = false;
+        }
+      });
+
+      return door;
+    }
+
+    for (const days of branchRows) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      for (const day of days) row.appendChild(makeDoor(day, day === 24 ? 'star' : 'bauble'));
+      document.querySelector('.branches').appendChild(row);
+    }
+    for (const day of presentDays) {
+      document.querySelector('.presents').appendChild(makeDoor(day, 'present'));
+    }
+
+    function growl(door) {
+      door.classList.remove('nope');
+      void door.offsetWidth;
+      door.classList.add('nope');
+      const bubble = document.createElement('span');
+      bubble.className = 'grr';
+      bubble.textContent = 'grrr';
+      door.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 900);
+    }
+
+    zoom.addEventListener('click', () => { zoom.hidden = true; });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') zoom.hidden = true;
+    });
+  </script>
+</body>
+</html>
